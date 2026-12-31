@@ -1,6 +1,41 @@
-# Abed Automation website
+# Abed Automation: Business Website
 
-The single page site for abedautomation.com. Built with Astro and Tailwind CSS, hosted on Cloudflare Pages (moved from Netlify, see spec 0013).
+**The site for [abedautomation.com](https://abedautomation.com/): a fast, accessible, privacy-first single-page site for my web development and AI automation business.**
+
+[![Live site](https://img.shields.io/badge/Live-abedautomation.com-FF6B57?style=flat-square&logo=googlechrome&logoColor=white)](https://abedautomation.com/)
+![Astro](https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=flat-square&logo=greensock&logoColor=black)
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+
+![abedautomation.com homepage with the dotted portrait hero](docs/images/homepage.jpg)
+
+## Highlights
+
+| | |
+|---|---|
+| ⚡ **Lighthouse (mobile)** | 99 Performance · 100 Accessibility · 100 Best Practices · 100 SEO (measured Nov 2026) |
+| 🎨 **Interactive hero** | A dotted portrait drawn on canvas whose eyes follow the pointer, a tap, or the focused button. It loads only after the page is idle, and never with reduced motion or on slow and data-saving connections |
+| ♿ **Accessible by default** | Works with JavaScript off, full keyboard support with a skip link, 44px touch targets, checked at 320, 390, 768 and 1280px |
+| 🔒 **Strict security headers** | Content Security Policy with no inline scripts, plus four more security headers |
+| 🍪 **Privacy-first analytics** | Cookieless Umami, production builds only; no cookies or local storage at all |
+| 🖼️ **Generated images** | Social card, favicons and icons rendered at build time with Satori and Sharp |
+| 🤖 **Automated quality gates** | One `pnpm verify` runs type checks, ESLint (with jsx-a11y), Prettier, custom design, copy, SEO and bundle-size checks, and the build, on every pull request |
+| 🛰️ **Daily live-site check** | A scheduled GitHub Action compares the live site with a fresh build and fails if the host injects any script, frame or cookie |
+
+## Tech stack
+
+- **Framework:** Astro (static output), TypeScript
+- **Styling and motion:** Tailwind CSS 4, GSAP, canvas
+- **Build-time images:** Satori, Sharp; sitemap via `@astrojs/sitemap`
+- **Hosting:** Cloudflare Pages, with a preview deployment for every pull request
+- **Quality:** ESLint (incl. jsx-a11y), Prettier, git hooks, custom check scripts in [`scripts/`](scripts)
+- **Process:** 14 written specs in [`docs/specs`](docs/specs) covering every decision, from hosting to motion
+
+---
+
+## Developer guide
 
 - Every line of copy and the booking URL live in `src/content/site.ts`.
 - Architecture decisions: `docs/specs/0001-astro-static-site-netlify/`.
